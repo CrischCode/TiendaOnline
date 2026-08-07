@@ -24,6 +24,7 @@ namespace Ecommerce.Shared.DTOs
     public string? SegundoApellido { get; set; }
     public string? Telefono { get; set; }
     public DateOnly? FechaNacimiento { get; set; }
+    public bool Activo {get; set;}
     }
 
     public class PersonaReadDto
@@ -47,5 +48,6 @@ namespace Ecommerce.Shared.DTOs
     public string? SegundoApellido { get; set; }
     public string? Telefono { get; set; }
     public DateOnly? FechaNacimiento { get; set; }
+    public bool Activo {get; set;}
     }
 }
