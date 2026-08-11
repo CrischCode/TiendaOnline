@@ -7,8 +7,13 @@ using E_Commerce.API.Model;
 
 namespace E_Commerce.API.Data
 {
-    public class ApplicationDbContext: Microsoft.EntityFrameworkCore.DbContext
+    public class ApplicationDbContext : DbContext
     {
+        public ApplicationDbContext(
+            DbContextOptions<ApplicationDbContext> options)
+            : base(options)
+        {
+        }
         //Registro de todos los modelos de la base de datos
         public DbSet<Persona> Personas { get; set; }
         public DbSet<Rol> Roles { get; set; }

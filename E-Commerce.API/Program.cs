@@ -1,28 +1,24 @@
 using E_Commerce.API.Data;
-using Microsoft.EntityFrameworkCore;
 using E_Commerce.API.Interfaces;
 using E_Commerce.API.Service;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-//configuracion para la conexión al DbContext (PostgreSQL)
-builder.Services.AddDbContext<DbContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("CadenaConexion")));
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseNpgsql(
+        builder.Configuration.GetConnectionString("CadenaConexion")));
 
-//controladores
 builder.Services.AddControllers();
 
-//dependencias 
 builder.Services.AddScoped<IPersonaService, PersonaService>();
 
-//configiracion para Swagger/OpenAPI
+// Swagger
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
-
-//configiracion para el pipeline de solicitudes HTTP
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
