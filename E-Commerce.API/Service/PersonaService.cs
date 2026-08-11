@@ -89,7 +89,7 @@ namespace E_Commerce.API.Service
             };
         }
 
-        public async Task<bool> PatchAsync(Guid id, PersonaUpdateDto dto)
+        public async Task<bool> PatchAsync(Guid id, PersonaPatchDto  dto)
         {
             var persona = await _context.Personas.FindAsync(id);
             if(persona == null) return false;
