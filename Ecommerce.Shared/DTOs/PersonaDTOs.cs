@@ -14,6 +14,8 @@ namespace Ecommerce.Shared.DTOs
     public string? SegundoApellido { get; set; }
     public string? Telefono { get; set; }
     public DateOnly? FechaNacimiento { get; set; }
+    public bool esCliente {get; set;} = false;
+    public bool esEmpleado {get; set;} = false;
     }
 
     public class PersonaUpdateDto

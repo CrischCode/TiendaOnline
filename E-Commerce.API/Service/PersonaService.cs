@@ -47,6 +47,7 @@ namespace E_Commerce.API.Service
                 .Take(pageSize)
                 .Select(p => new PersonaReadDto
                 {
+                    IdPersona = p.IdPersona,
                     PrimerNombre = p.PrimerNombre,
                     SegundoNombre = p.SegundoNombre,
                     PrimerApellido = p.PrimerApellido,
@@ -62,37 +63,76 @@ namespace E_Commerce.API.Service
         }
         public async Task<PersonaReadDto> CreateAsync(PersonaCreateDto dto)
         {
-            var persona = new Persona
+            using var transaction = _context.Database.BeginTransaction();
+            try
             {
-                PrimerNombre = dto.PrimerApellido,
-                SegundoNombre = dto.SegundoNombre,
-                PrimerApellido = dto.PrimerApellido,
-                SegundoApellido = dto.SegundoApellido,
-                Telefono = dto.Telefono,
-                FechaNacimiento = dto.FechaNacimiento,
-                FechaRegistro = DateTime.UtcNow,
-                Activo = true
-            };
 
-            _context.Personas.Add(persona);
+                var personaId = Guid.NewGuid();
+                var persona = new Persona
+                {
+                    IdPersona = personaId,
+                    PrimerNombre = dto.PrimerNombre,
+                    SegundoNombre = dto.SegundoNombre,
+                    PrimerApellido = dto.PrimerApellido,
+                    SegundoApellido = dto.SegundoApellido,
+                    Telefono = dto.Telefono,
+                    FechaNacimiento = dto.FechaNacimiento,
+                    FechaRegistro = DateTime.UtcNow,
+                    Activo = true
+                };
 
-            return new PersonaReadDto
-            {
-                PrimerNombre = dto.PrimerApellido,
-                SegundoNombre = dto.SegundoNombre,
-                PrimerApellido = dto.PrimerApellido,
-                SegundoApellido = dto.SegundoApellido,
-                Telefono = dto.Telefono,
-                FechaNacimiento = dto.FechaNacimiento,
-                FechaRegistro = DateTime.UtcNow,
-                Activo = true
-            };
+                _context.Personas.Add(persona);
+
+                if (dto.esCliente)
+                {
+                    var cliente = new Cliente
+                    {
+                        IdPersona = personaId,
+                        FechaAlta = DateTime.UtcNow,
+                        Puntos = 0
+                    };
+
+                    _context.Clientes.Add(cliente);
+                }
+
+                if (dto.esEmpleado)
+                {
+                    var empleado = new Empleado
+                    {
+                        IdPersona = personaId,
+                        FechaIngreso = DateTime.UtcNow,
+                        Activo = true
+                        
+                    };
+                    _context.Empleados.Add(empleado);
+                }
+
+                await _context.SaveChangesAsync();
+                await transaction.CommitAsync();
+
+                return new PersonaReadDto
+                {
+                    IdPersona = persona.IdPersona,
+                    PrimerNombre = dto.PrimerNombre,
+                    SegundoNombre = dto.SegundoNombre,
+                    PrimerApellido = dto.PrimerApellido,
+                    SegundoApellido = dto.SegundoApellido,
+                    Telefono = dto.Telefono,
+                    FechaNacimiento = dto.FechaNacimiento,
+                    FechaRegistro = persona.FechaRegistro,
+                    Activo = true
+                };
+            }
+            catch { 
+                await transaction.RollbackAsync();
+                throw;
+            }
         }
 
-        public async Task<bool> PatchAsync(Guid id, PersonaPatchDto  dto)
+        public async Task<bool> PatchAsync(Guid id, PersonaPatchDto dto)
         {
             var persona = await _context.Personas.FindAsync(id);
-            if(persona == null) return false;
+            if (persona == null) return false;
 
             if (dto.PrimerNombre != null) persona.PrimerNombre = dto.PrimerNombre;
             if (dto.SegundoNombre != null) persona.SegundoNombre = dto.SegundoNombre;
@@ -109,10 +149,9 @@ namespace E_Commerce.API.Service
         public async Task<bool> DeleteAsync(Guid id)
         {
             var persona = await _context.Personas.FindAsync(id);
-            if(persona == null) return false;
+            if (persona == null) return false;
 
             _context.Personas.Remove(persona);
-            if(persona == null) return true;
             return await _context.SaveChangesAsync() > 0;
         }
     }

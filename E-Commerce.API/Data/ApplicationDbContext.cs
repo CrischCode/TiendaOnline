@@ -17,7 +17,7 @@ namespace E_Commerce.API.Data
         //Registro de todos los modelos de la base de datos
         public DbSet<Persona> Personas { get; set; }
         public DbSet<Rol> Roles { get; set; }
-        public DbSet<PersonaRol> PersonaRoles { get; set; }
+        //public DbSet<PersonaRol> PersonaRoles { get; set; }
         public DbSet<Cliente> Clientes { get; set; }
         public DbSet<Empleado> Empleados { get; set; }
         public DbSet<Categoria> Categorias { get; set; }

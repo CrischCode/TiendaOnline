@@ -25,6 +25,7 @@ namespace E_Commerce.API.Model
         [Column("activo")]
         public bool Activo { get; set; } = true;
 
+        [ForeignKey("IdPersona")]
         public Persona Persona { get; set; } = null!;
         public ICollection<Salario> Salarios { get; set; } = new List<Salario>();
     }

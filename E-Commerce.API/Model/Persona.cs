@@ -12,7 +12,7 @@ namespace E_Commerce.API.Model
     {
     [Key]
     [Column("id_persona")]
-    public Guid IdPersona {get; set;}
+    public Guid IdPersona {get; set;} = Guid.NewGuid();
 
     [Column("primer_nombre")]
     [MaxLength(50)]

@@ -35,13 +35,13 @@ namespace E_Commerce.API.Model
         [Column("es_principal")]
         public bool EsPrincipal { get; set; } = false;
 
-        [ForeignKey("id_persona")]
+        [ForeignKey("IdPersona")]
         public virtual Persona? Persona { get; set; }
 
-        [ForeignKey("id_pais")]
+        [ForeignKey("IdPais")]
         public virtual Pais? Pais { get; set; }
 
-        [ForeignKey("id_ciudad")]
+        [ForeignKey("IdCiudad")]
         public virtual Ciudad? Ciudad { get; set; }
         
     }

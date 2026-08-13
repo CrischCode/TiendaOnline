@@ -32,6 +32,15 @@ namespace E_Commerce.API.Controller
             return Ok(new {items, total});  
         }
 
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetById(Guid id)
+        {
+            var(items, total) = await _personaService.GetPagedAsync(1,1,id,null);
+            var persona = items.FirstOrDefault();
+            if(persona == null) return NotFound();
+            return Ok(persona);
+        }
+
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] PersonaCreateDto dto)
         {
@@ -42,7 +51,7 @@ namespace E_Commerce.API.Controller
         }
 
         [HttpPatch("{id}")]
-        public async Task<IActionResult> Patch(Guid id, [FromBody] PersonaCreateDto dto)
+        public async Task<IActionResult> Patch(Guid id, [FromBody] PersonaPatchDto dto)
         {
             var cambio = await _personaService.PatchAsync(id, dto);
             if(!cambio) return NotFound();
