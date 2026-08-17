@@ -1,6 +1,4 @@
-﻿E-Commerce.API
-Ecommerce.Shared
-E-Commerce.API/obj/Debug/net9.0/E-Commerce.API.assets.cache
+﻿E-Commerce.API/obj/Debug/net9.0/E-Commerce.API.assets.cache
 E-Commerce.API/obj/Debug/net9.0/E-Commerce.API.AssemblyInfo.cs
 E-Commerce.API/obj/Debug/net9.0/E-Commerce.API.AssemblyInfoInputs.cache
 E-Commerce.API/obj/Debug/net9.0/E-Commerce.API.csproj.AssemblyReference.cache
@@ -21,3 +19,6 @@ Ecommerce.Shared/obj/Ecommerce.Shared.csproj.nuget.g.targets
 Ecommerce.Shared/obj/project.assets.json
 Ecommerce.Shared/obj/project.nuget.cache
 E-Commerce.API/obj/Debug/net9.0/apphost.exe
+
+**/obj/
+**/bin/
