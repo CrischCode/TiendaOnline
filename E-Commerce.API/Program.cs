@@ -1,4 +1,5 @@
 using E_Commerce.API.Data;
+using E_Commerce.API.Interface;
 using E_Commerce.API.Interfaces;
 using E_Commerce.API.Service;
 using Microsoft.EntityFrameworkCore;
@@ -12,6 +13,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services.AddControllers();
 
 builder.Services.AddScoped<IPersonaService, PersonaService>();
+builder.Services.AddScoped<IClienteService, ClienteService>();
 
 // Swagger
 builder.Services.AddEndpointsApiExplorer();
