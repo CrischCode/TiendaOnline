@@ -28,7 +28,7 @@ namespace Ecommerce.Shared.DTOs
 
     public class EmpleadoUpdateDTO
     {
-        public int Puntos { get; set; }
+       // public int Puntos { get; set; }
         public bool Activo { get; set; } 
     }
 }
